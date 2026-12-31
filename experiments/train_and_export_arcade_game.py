@@ -42,26 +42,29 @@ def generate_arcade_dataset(n_eps: int = 2048, T: int = 24, seed: int = 0, Q: to
     # Random 3-step tunnel occlusion window per episode
     t_tun = torch.randint(7, 17, (n_eps,), generator=g)
 
-    obs, x_all, w_all, d_all, occ_all = [], [], [], [], []
+    obs, x_all, vx_all, w_all, d_all, occ_all = [], [], [], [], [], []
     for t in range(T):
         in_tun = (t >= t_tun) & (t < t_tun + 3)
-        # When inside tunnel, car state [x, vx] is 100% hidden (zeroed out), while distractor storm still rages!
+        # When inside tunnel, car position x is 100% hidden (zeroed out), while distractor storm still rages!
         s_vis = torch.cat([x, vx], dim=-1) * (~in_tun).float().unsqueeze(-1)
         raw = torch.cat([s_vis, 3.5 * d, torch.zeros(n_eps, 4)], dim=-1)
         obs.append(raw @ Q.T)
         x_all.append(x.clone())
+        vx_all.append(vx.clone())
         w_all.append(w.clone())
         d_all.append(d.clone())
         occ_all.append(in_tun.clone())
         if t < T - 1:
-            vx = 0.72 * vx + 0.20 * a[:, t] + w + 0.015 * torch.randn(n_eps, 1, generator=g)
-            x = torch.clamp(x + vx, -0.95, 0.95)
+            x_next = torch.clamp(0.82 * x + 0.28 * a[:, t] + w + 0.012 * torch.randn(n_eps, 1, generator=g), -0.92, 0.92)
+            vx = x_next - x
+            x = x_next
             d = 0.985 * d + 0.16 * torch.randn(n_eps, 6, generator=g)
 
     return (
         torch.stack(obs, 1),
         a,
         torch.stack(x_all, 1),
+        torch.stack(vx_all, 1),
         torch.stack(w_all, 1),
         torch.stack(d_all, 1),
         torch.stack(occ_all, 1),
@@ -151,8 +154,8 @@ def export_model_dict(obs_enc: ObsMLP, belief_enc: ResBeliefGRU, W_probe: torch.
 
 def main():
     torch.manual_seed(0)
-    x_tr, a_tr, s_tr, w_tr, d_tr, occ_tr, Q = generate_arcade_dataset(2048, T=24, seed=0)
-    x_te, a_te, s_te, w_te, d_te, occ_te, _ = generate_arcade_dataset(512, T=24, seed=99, Q=Q)
+    x_tr, a_tr, s_tr, vx_tr, w_tr, d_tr, occ_tr, Q = generate_arcade_dataset(2048, T=24, seed=0)
+    x_te, a_te, s_te, vx_te, w_te, d_te, occ_te, _ = generate_arcade_dataset(512, T=24, seed=99, Q=Q)
 
     results = {"Q": np.round(Q.numpy(), 4).tolist()}
 
@@ -199,9 +202,9 @@ def main():
             y_te_all = obs_enc(x_te.flatten(0, 1)).reshape(len(x_te), 24, 8)
             b_te_all = belief_enc.forward_seq(y_te_all, a_te)
 
-        # Fit joint [x, w] linear probe on t >= 6
+        # Fit joint [x, vx, w] linear probe on t >= 6
         X_tr_f = b_tr_all[:, 6:].reshape(-1, 24)
-        Y_tr_f = torch.cat([s_tr[:, 6:], w_tr[:, 6:]], dim=-1).reshape(-1, 2)
+        Y_tr_f = torch.cat([s_tr[:, 6:], vx_tr[:, 6:], w_tr[:, 6:]], dim=-1).reshape(-1, 3)
         W_p, b_p = fit_ridge_probe(X_tr_f, Y_tr_f, lam=1.0)
 
         occ_m = occ_te[:, 6:].reshape(-1)
@@ -211,7 +214,7 @@ def main():
         Y_te_w = w_te[:, 6:].reshape(-1, 1)
         r2_vis = eval_r2(X_te_f[vis_m], Y_te_x[vis_m], W_p[:, :1], b_p[:1])
         r2_occ = eval_r2(X_te_f[occ_m], Y_te_x[occ_m], W_p[:, :1], b_p[:1])
-        r2_w = eval_r2(X_te_f, Y_te_w, W_p[:, 1:], b_p[1:])
+        r2_w = eval_r2(X_te_f, Y_te_w, W_p[:, 2:3], b_p[2:3])
         print(f"  [{name:10s}] R2_vis={r2_vis:.3f} | R2_tunnel_occ={r2_occ:.3f} | R2_wind={r2_w:.3f}", flush=True)
 
         results[name] = export_model_dict(obs_enc, belief_enc, W_p, b_p)
