@@ -5,12 +5,33 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](bace_jepa/loss.py)
 
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="paper/mujoco_davis_demo.mp4">
+        <img src="paper/mujoco_davis_demo.gif" width="100%" alt="3D MuJoCo Swimmer + Unseen DAVIS-2017 + Invisible Torque Bias 4-Way MPC Showdown (Click for HD MP4)" />
+      </a>
+      <br />
+      <b>3D MuJoCo + Unseen DAVIS-2017 + Invisible Torque Bias</b><br />
+      <sub>4-way live closed-loop MPC & online hidden-physics ID (<a href="paper/mujoco_davis_demo.mp4">HD MP4</a>)</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="paper/droid_blackout_demo.mp4">
+        <img src="paper/droid_blackout_demo.gif" width="100%" alt="Real-World DROID 224x224 Camera-Blackout Stress Test (Click for HD MP4)" />
+      </a>
+      <br />
+      <b>Real-World DROID (224×224) Camera-Blackout Stress Test</b><br />
+      <sub>Emergent causal attention + 7-DoF belief tracking through blackouts (<a href="paper/droid_blackout_demo.mp4">HD MP4</a>)</sub>
+    </td>
+  </tr>
+</table>
+
 <p align="center">
   <a href="paper/bace_jepa_demo.mp4">
-    <img src="paper/bace_jepa_demo.gif" width="90%" alt="Live BACE-JEPA Behind-Pillar Visual Belief Tracking Demo (Click for HD MP4)" />
+    <img src="paper/bace_jepa_demo.gif" width="76%" alt="Live BACE-JEPA Behind-Pillar Visual Belief Tracking Demo (Click for HD MP4)" />
   </a>
   <br />
-  <em>Live 32×32 RGB visual belief tracking across an opaque occluder amid giant distractors (<a href="paper/bace_jepa_demo.mp4">click for 1280×720 HD MP4</a>).</em>
+  <em>32×32 RGB behind-pillar belief tracking amid giant distractors (<a href="paper/bace_jepa_demo.mp4">click for 1280×720 HD MP4</a>).</em>
 </p>
 
 <p align="center">
