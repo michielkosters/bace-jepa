@@ -7,11 +7,11 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](bace_jepa/loss.py)
 
 <p align="center">
-  <a href="paper/bace_viral_30fps.mp4">
-    <img src="paper/bace_viral_30fps.gif" width="96%" alt="BACE-JEPA vs SOTA Recurrent JEPA: 30-FPS Behind-Wall Belief Tracking (Click for HD MP4)" />
+  <a href="https://michielkosters.github.io/jepa/drone.html">
+    <img src="paper/drone_ring_hunter_30fps.gif" width="96%" alt="Blindfolded 2D Rocket Drone: Real PyTorch BACE-JEPA (40 Rings) vs SOTA RNN-LeWM (1 Ring)" />
   </a>
   <br />
-  <em><b>30-FPS Full-Bleed Showdown:</b> SOTA <code>RNN-LeWM</code> (1.0% MPC) vs. <b>BACE-JEPA</b> (42.2% MPC) tracking behind an opaque wall amid giant distractors (<a href="paper/bace_viral_30fps.mp4">1280×720 30-FPS MP4</a> · <a href="https://michielkosters.github.io/jepa">Interactive Project Page</a>).</em>
+  <em><b>30-FPS Flagship Demo (40 vs. 1 Rings):</b> Real PyTorch-trained <b>BACE-JEPA</b> vs. SOTA <code>RNN-LeWM</code> flying blindfolded through an opaque Dark Nebula, invisible 2D solar wind (flipped mid-flight!), and plasma storms — zero pixel decoders, zero rewards, zero ground-truth state in the controller (<a href="https://michielkosters.github.io/jepa/drone.html"><b>Play Live 60-FPS Browser Game</b></a> · <a href="paper/drone_ring_hunter_30fps.mp4">1280×720 30-FPS MP4</a>).</em>
 </p>
 
 <table>
