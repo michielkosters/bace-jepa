@@ -9,7 +9,7 @@ Generates a cinema-grade 1280x720 H.264 Twitter/GitHub demo video + GIF of:
                  onto the real robot arm & gripper (zero background clutter) + BELIEF ACTIVE mode
     - Bottom-Left: Live 6-DoF Robot Arm State Tracking through blackouts (Ground Truth vs
                    BACE-JEPA vs Memless-ACE collapsing to zero vs RNN-LeWM drifting)
-    - Bottom-Right: Live Counterfactual Action Energy Margin (True vs Counterfactuals)
+    - Bottom-Right: Live Mean 7-DoF Tracking Error Bar Race During Blackouts (L2 ↓)
 
 Outputs:
   - paper/droid_blackout_demo.mp4  (1280x720 H.264)
@@ -41,7 +41,6 @@ for p in (str(REPO_ROOT), str(EXP_DIR)):
 from exp4b_droid_224_scaling_3seed import (
     FrozenDINOv2Extractor,
     build_gpu_window_cache,
-    encode_episode_windowed,
     extract_episode_tokens_224,
     load_real_droid_episodes,
     train_one_model,

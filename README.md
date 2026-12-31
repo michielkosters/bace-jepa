@@ -115,7 +115,7 @@ loss.backward()
 | **3: 3D MuJoCo `Swimmer` + DAVIS-2017** (Pose / Tier-3 Bias / 3D MPC rad) | `0.155 / -0.043 / 2.467` | `0.234 / -0.004 / 1.800` | **`0.760`** `/ 0.442 / 1.441` | `0.750 / ` **`0.502 / 1.285`** |
 | **4A: Real-World `DROID` Clean (`112 / 224`)** (Full 7-DoF / Tgt Leak) | `-0.048 / 0.228 (0.905)` | `-0.043 / 0.267 (0.923)` | `0.222 / ` **`0.370`** `(-0.130)` | **`0.269`** `/ 0.333 (` **`-0.138`** `)` |
 | **4B: Real-World `DROID` Occluded `224×224`** (Occ Arm / Occ 7-DoF / Vis 7-DoF) | `0.035 / 0.167 / 0.233` | `0.034 / 0.167 / 0.324` | `-0.009 / -0.009 / 0.273` | **`0.114 / 0.231 / 0.361`** |
-| **5A–B: 95% Policy-Confounded & $H=12$** (Conf. $R^2(u)$ / $H{=}12$ Rollout) | — | — | `0.183 / —` | **`0.964 / 0.990`** |
+| **5A–B: Closed-Loop Policy & $H=12$** (Policy $R^2(u)$ / $H{=}12$ Rollout) | — | — | `0.183 / —` | **`0.964 / 0.990`** |
 
 *\*Note on Regime 1D:* `67.20*` (`RNN-LeWM`) and `4.95*` (`Naive-Rec-ACE`) report overall `CtrlErr` from `exp1_lg_pomdp.json`, whereas `3.54` (`Memless-ACE`) and `2.43` (`BACE-JEPA`) report occluded-only `CtrlErr_occ` from the split evaluation in `exp1b_reviewer_baselines.json`. On Regime 2, `Pixel-Recon RSSM` achieves `0.5%` visual MPC (`exp2b_visual_rssm_and_ablations.json`).
 
@@ -133,7 +133,7 @@ bace-jepa/
 ├── bace_jepa/          # Standalone drop-in PyTorch package (loss.py)
 ├── examples/           # Minimal 5-second runnable Residual-Belief POMDP example
 ├── tests/              # Pytest unit test suite (autograd leakage, routing, scaling, edge cases)
-├── paper/              # Full 12-page manuscript (main.pdf, main.tex, figures, HD MP4/GIF)
+├── paper/              # Full 13-page manuscript (main.pdf, main.tex, figures, 30-FPS HD MP4/GIFs)
 ├── experiments/        # Reproducible multi-seed benchmark scripts + Table-to-JSON map
 └── results/            # Complete raw multi-seed JSON logs backing every table in the paper
 ```

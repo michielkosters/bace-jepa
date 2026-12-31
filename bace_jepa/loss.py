@@ -1,5 +1,5 @@
 """
-BACE-JEPA: Belief Action-Counterfactual Energy JEPA (15-Line Drop-In Objective)
+BACE-JEPA: Belief Action-Counterfactual Energy JEPA (Compact Drop-In Objective)
 ===============================================================================
 Resolves the History-Leakage Dilemma in Partially Observable World Models (POMDPs).
 One action-free observation encoder E_theta, one causal belief aggregator M_psi,
@@ -18,21 +18,23 @@ import torch.nn.functional as F
 
 
 @contextlib.contextmanager
-def freeze_params(*modules: nn.Module):
+def freeze_params(*modules: nn.Module | Callable):
     """Temporarily disables parameter gradients while keeping input gradients intact.
 
-    Preserves the prior ``requires_grad`` state of any already-frozen sub-modules.
+    Preserves the prior ``requires_grad`` state of any already-frozen sub-modules, and safely
+    ignores plain Python callables (e.g., zero-parameter slice readouts ``lambda b: b[..., :d_y]``).
     Note: mutates ``requires_grad_`` in-place (avoid BatchNorm in ``.train()`` mode
     inside frozen modules).
     """
-    prev = [[p.requires_grad for p in m.parameters()] for m in modules]
+    mods = [m for m in modules if isinstance(m, nn.Module)]
+    prev = [[p.requires_grad for p in m.parameters()] for m in mods]
     try:
-        for m in modules:
+        for m in mods:
             for p in m.parameters():
                 p.requires_grad_(False)
         yield
     finally:
-        for m, reqs in zip(modules, prev):
+        for m, reqs in zip(mods, prev):
             for p, req in zip(m.parameters(), reqs):
                 p.requires_grad_(req)
 
@@ -51,7 +53,7 @@ def bace_jepa_loss(
     obs_enc: Callable[[torch.Tensor], torch.Tensor],
     belief_enc: Callable[[torch.Tensor, torch.Tensor], torch.Tensor],
     dyn_pred: nn.Module,
-    obs_readout: nn.Module,
+    obs_readout: nn.Module | Callable[[torch.Tensor], torch.Tensor],
     x_seq: torch.Tensor,
     a_seq: torch.Tensor,
     t_anchor: int,

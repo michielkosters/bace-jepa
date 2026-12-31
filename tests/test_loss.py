@@ -125,15 +125,26 @@ def test_edge_cases_validation():
     obs_enc, belief_enc, dyn_pred, obs_readout = make_modules()
     x = torch.randn(4, 6, 8)
     a = torch.randn(4, 5, 2)
-    # t_anchor = 0 (no history actions, only y_0) must work cleanly
+    # t_anchor = 0 (no history actions, only y_0) and H = 1 (t_anchor = T - 2) must work cleanly
     loss0, _ = bace_jepa_loss(obs_enc, belief_enc, dyn_pred, obs_readout, x, a, t_anchor=0, n_neg=3)
-    assert torch.isfinite(loss0)
-    # Invalid t_anchor
+    loss_h1, _ = bace_jepa_loss(obs_enc, belief_enc, dyn_pred, obs_readout, x, a, t_anchor=4, n_neg=3)
+    assert torch.isfinite(loss0) and torch.isfinite(loss_h1)
+    # Zero-parameter callable slice readout lambda b: b[..., :d_y] must work cleanly
+    loss_slice, _ = bace_jepa_loss(obs_enc, belief_enc, dyn_pred, lambda b: b[..., :6], x, a, t_anchor=2, n_neg=3)
+    assert torch.isfinite(loss_slice)
+    loss_slice.backward()
+    # Invalid t_anchor, batch size, n_neg, tau, beta, ib_scale
     with pytest.raises(ValueError):
         bace_jepa_loss(obs_enc, belief_enc, dyn_pred, obs_readout, x, a, t_anchor=5, n_neg=3)
-    # Invalid batch size
     with pytest.raises(ValueError):
         bace_jepa_loss(obs_enc, belief_enc, dyn_pred, obs_readout, x[:1], a[:1], t_anchor=2, n_neg=3)
-    # Invalid ib_scale
+    with pytest.raises(ValueError):
+        bace_jepa_loss(obs_enc, belief_enc, dyn_pred, obs_readout, x, a, t_anchor=2, n_neg=0)
+    with pytest.raises(ValueError):
+        bace_jepa_loss(obs_enc, belief_enc, dyn_pred, obs_readout, x, a, t_anchor=2, n_neg=3, tau=0.0)
+    with pytest.raises(ValueError):
+        bace_jepa_loss(obs_enc, belief_enc, dyn_pred, obs_readout, x, a, t_anchor=2, n_neg=3, beta_y=-1e-3)
+    with pytest.raises(ValueError):
+        bace_jepa_loss(obs_enc, belief_enc, dyn_pred, obs_readout, x, a, t_anchor=2, n_neg=3, beta_b=-1e-3)
     with pytest.raises(ValueError):
         bace_jepa_loss(obs_enc, belief_enc, dyn_pred, obs_readout, x, a, t_anchor=2, n_neg=3, ib_scale=-0.1)
