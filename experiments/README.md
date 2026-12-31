@@ -2,6 +2,8 @@
 
 Every table and figure in [`paper/main.pdf`](../paper/main.pdf) is backed directly by multi-seed raw JSON logs in [`results/`](../results/).
 
+> **Figure filename note:** Because Figure 2 in `paper/main.pdf` is the inline PyTorch code listing (`fig:code`), the PNG filenames map as `fig1_hero_dilemma.png` → Fig. 1, `fig2_theory_and_ablations.png` → Fig. 3, `fig3_visual_pomdp.png` → Fig. 4, and `fig4_mujoco_davis.png` → Fig. 5.
+
 | Paper Element | Benchmark Regime | Script | Raw Log / Data |
 | --- | --- | --- | --- |
 | Table 2 (1A, 1D), Table 3 (1E), Fig 3A–C | 3-Seed Exact POMDP (Hidden Gain, Sign-Flip Theorem 2, Spatial Occlusion, 5-Variant Ablations) | [`exp1_lg_pomdp.py`](exp1_lg_pomdp.py) | [`results/exp1_lg_pomdp.json`](../results/exp1_lg_pomdp.json) |

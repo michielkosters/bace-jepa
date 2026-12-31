@@ -123,6 +123,8 @@ def bace_jepa_loss(
         raise ValueError(f"sigma_y and sigma_b must be >= 0, got {sigma_y}, {sigma_b}")
     if lam_anc < 0.0:
         raise ValueError(f"lam_anc must be >= 0, got {lam_anc}")
+    if ib_scale < 0.0:
+        raise ValueError(f"ib_scale must be >= 0, got {ib_scale}")
 
     H = (T - 1) - t_anchor
 

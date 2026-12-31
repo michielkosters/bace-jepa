@@ -9,7 +9,25 @@ description = "BACE-JEPA: Resolving the History-Leakage Dilemma in Partially Obs
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Michiel Kosters"}]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
+keywords = [
+    "world-models",
+    "jepa",
+    "pomdp",
+    "representation-learning",
+    "causal-representation-learning",
+    "pytorch",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "torch>=2.0",
 ]
@@ -23,10 +41,19 @@ experiments = [
     "numpy>=1.24",
     "scipy>=1.10",
     "matplotlib>=3.7",
+    "pillow>=10.0",
+    "opencv-python-headless>=4.8",
+    "torchvision>=0.15",
     "gymnasium>=0.29",
     "mujoco>=3.0",
-    "datasets>=2.18",
+    "huggingface_hub>=0.20",
+    "pyarrow>=14.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/michielkosters/bace-jepa"
+Repository = "https://github.com/michielkosters/bace-jepa"
+Overview = "https://github.com/michielkosters/jepa"
 
 [tool.setuptools.packages.find]
 include = ["bace_jepa*"]
