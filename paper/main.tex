@@ -28,9 +28,9 @@
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
-\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
-\setlength{\intextsep}{7pt plus 2pt minus 2pt}
-\setlength{\parskip}{2.2pt}
+\setlength{\textfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\parskip}{1.4pt}
 
 \title{BACE-JEPA: Resolving the History--Leakage Dilemma in Partially Observable World Models via Asymmetric Belief--Observation Counterfactual Energy}
 \author{Michiel Kosters \\ \small Code \& Raw Results: \url{https://github.com/michielkosters/bace-jepa}}
@@ -45,7 +45,7 @@ Action-counterfactual Joint-Embedding Predictive Architectures (\textsc{ACE-JEPA
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.98\linewidth]{fig1_hero_dilemma.png}
+\includegraphics[width=0.92\linewidth]{fig1_hero_dilemma.png}
 \caption{\textbf{Resolving the History--Leakage Dilemma from Theory to Real-World Robotics.} \emph{(A)} Online in-context system identification ($t = 0 \to 16$): without system-ID labels, \textsc{BACE-JEPA}'s belief $b_t$ monotonically infers strictly invisible hidden actuator gain ($R^2(u): -0.02 \to 0.95$) and cuts normalized control error $10.4\times$. \emph{(B)} Action-Leakage collapse quantified via Jacobian ratio $\|\partial b/\partial o\|/\|\partial b/\partial a\|$: symmetric recurrent \textsc{Naive-Rec-ACE} ($b_t \to b_{t+k}$) becomes observation-blind ($282\times$ drop on 16D POMDP; $33{,}500\times$ drop on $32{\times}32$ RGB pixels, $p{=}0.0011$), whereas asymmetric \textsc{BACE-JEPA} ($b_t \to y_{t+k}$) remains fully observation-grounded. \emph{(C)} Official Real-World \textsc{DROID} ($112{\times}112$, frozen \textsc{DINOv2-Small}, 3 seeds): Residual-Belief \textsc{BACE-JEPA} beats \textsc{Memless-ACE} on Clean 4A 7-DoF $R^2$ ($0.269$ vs.\ $0.222$) and wins \#1 on 2-frame Occluded 4B 7-DoF $R^2$ ($0.188$ vs.\ $-0.010$, $p{=}0.0025$). \emph{(D)} Emergent causal attention on unseen real \textsc{DROID} labs (zero synthetic overlays).}
 \label{fig:hero}
 \end{figure}
@@ -258,7 +258,7 @@ Method (3 Seeds, Matched Capacity) & $R^2(s^c)$ ($\uparrow$) & \textbf{Tier-3 $R
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.98\linewidth]{fig2_theory_and_ablations.png}
+\includegraphics[width=0.92\linewidth]{fig2_theory_and_ablations.png}
 \caption{\textbf{Exact POMDP Verification, Theorem~2 Identifiability Boundary, and Geometric-Trap Ablations (3 Seeds).} \emph{(A)} \textsc{BACE-JEPA} dominates all 7 baselines on Tier-3 hidden gain while driving slow distractors to zero. \emph{(B)} Theorem~2: zero-mean wind ($\mathbb{E}[\partial f/\partial a]\neq 0$) hits $R^2{=}0.983$, whereas zero-mean sign-flip ($\mathbb{E}[\partial f/\partial a]=0$) pins linear encoders at the exact saddle $\mathcal{L}_{\mathrm{CF}}{=}3.466{=}\ln 32$ and pushes MLPs into the $\mathbb{Z}_2$ even-parity $|s^c|$ trap ($0.674$). \emph{(C)} Removing belief-space rollout (Trap~1) or Belief IB crashes $R^2(u)$ and increases control error $2.5\text{--}3.1\times$.}
 \label{fig:theory}
 \end{figure}
@@ -398,7 +398,7 @@ We introduced \textbf{Belief Action-Counterfactual Energy JEPA (\textsc{BACE-JEP
 \textbf{Limitations \& Honest Scope.}
 (1) \emph{Identifiability boundary (Theorem~\ref{thm:ident}):} When $\mathbb{E}_u[\partial f/\partial a] = 0$ identically (exact sign-flip), first-order counterfactual gradients vanish and nonlinear encoders enter the $\mathbb{Z}_2$ even-parity trap.
 (2) \emph{Stochastic target dropout:} While predictable spatial occlusion ($R^2(s_{\mathrm{occ}}){=}0.791$) and temporary camera blackouts (\textsc{DROID} 4B) succeed cleanly, heavy i.i.d.\ random target dropout injects uninformative targets into $\mathcal{L}_{\mathrm{CF}}$; observation-side visibility gates $\sigma_\theta(o_{t+k})$ are a natural extension.
-(3) \emph{Compact single-GPU compute \& offline robotics:} All experiments ran across 3 seeds on Apple Silicon MPS (`DROID` is offline probing/ranking on 98 episodes with frozen `DINOv2-Small`, where Clean $224{\times}224$ trades slight single-frame $R^2$ against strong occlusion gains); scaling to multi-GPU closed-loop real-robot execution and tuned Transformer backbones are promising next steps.
+(3) \emph{Compact single-GPU compute \& offline robotics:} All experiments ran across 3 seeds on Apple Silicon MPS (\textsc{DROID} is offline probing/ranking on 98 episodes with frozen \textsc{DINOv2-Small}, where Clean $224{\times}224$ trades slight single-frame $R^2$ against strong occlusion gains); scaling to multi-GPU closed-loop real-robot execution and tuned Transformer backbones are promising next steps.
 
 \paragraph{AI Assistance Disclosure.}
 This research workflow---including literature synthesis, theoretical derivation, experimental implementation, adversarial refereeing, and manuscript drafting---was conducted with the assistance of \textbf{Gemini Neon}. All empirical results were executed and verified directly on local Apple Silicon (MPS) hardware.

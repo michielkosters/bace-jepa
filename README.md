@@ -1,5 +1,6 @@
 # BACE-JEPA: Resolving the History–Leakage Dilemma in Partially Observable World Models via Asymmetric Belief–Observation Counterfactual Energy
 
+[![Project Page](https://img.shields.io/badge/Project%20Page-Live%20Demos-00bfa5.svg)](https://michielkosters.github.io/jepa/)
 [![CI](https://github.com/michielkosters/bace-jepa/actions/workflows/ci.yml/badge.svg)](https://github.com/michielkosters/bace-jepa/actions/workflows/ci.yml)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/main.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
