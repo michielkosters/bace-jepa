@@ -121,7 +121,7 @@ def eval_r2(X_te: torch.Tensor, Y_te: torch.Tensor, W: torch.Tensor, b: torch.Te
     return float(1.0 - (pred - Y_te).pow(2).sum() / (Y_te - Y_te.mean(0)).pow(2).sum().clamp_min(1e-8))
 
 
-def export_model(obs_enc: ObsMLP, belief_enc: ResBeliefGRU, W_p: torch.Tensor, b_p: torch.Tensor) -> dict:
+def export_model(obs_enc: ObsMLP, belief_enc: ResBeliefGRU, dyn_pred: DynPred, obs_readout: nn.Linear, W_p: torch.Tensor, b_p: torch.Tensor) -> dict:
     gru = belief_enc.gru
     return {
         "obs_w1": np.round(obs_enc.fc1.weight.detach().cpu().numpy(), 4).tolist(),
@@ -132,6 +132,12 @@ def export_model(obs_enc: ObsMLP, belief_enc: ResBeliefGRU, W_p: torch.Tensor, b
         "gru_w_hh": np.round(gru.weight_hh_l0.detach().cpu().numpy(), 4).tolist(),
         "gru_b_ih": np.round(gru.bias_ih_l0.detach().cpu().numpy(), 4).tolist(),
         "gru_b_hh": np.round(gru.bias_hh_l0.detach().cpu().numpy(), 4).tolist(),
+        "dyn_w1": np.round(dyn_pred.net[0].weight.detach().cpu().numpy(), 4).tolist(),
+        "dyn_b1": np.round(dyn_pred.net[0].bias.detach().cpu().numpy(), 4).tolist(),
+        "dyn_w2": np.round(dyn_pred.net[2].weight.detach().cpu().numpy(), 4).tolist(),
+        "dyn_b2": np.round(dyn_pred.net[2].bias.detach().cpu().numpy(), 4).tolist(),
+        "ro_w": np.round(obs_readout.weight.detach().cpu().numpy(), 4).tolist(),
+        "ro_b": np.round(obs_readout.bias.detach().cpu().numpy(), 4).tolist(),
         "probe_w": np.round(W_p.detach().cpu().numpy(), 4).tolist(),
         "probe_b": np.round(b_p.detach().cpu().numpy(), 4).tolist(),
     }
@@ -199,7 +205,7 @@ def main():
         r2_w = eval_r2(X_te_f, Y_te_w, W_p[:, 2:], b_p[2:])
         print(f"  2D DRONE [{name:10s}] R2_vis={r2_vis:.3f} | R2_nebula={r2_occ:.3f} | R2_wind={r2_w:.3f}", flush=True)
 
-        results[name] = export_model(obs_enc, belief_enc, W_p, b_p)
+        results[name] = export_model(obs_enc, belief_enc, dyn_pred, obs_readout, W_p, b_p)
         results[f"{name}_metrics"] = {"r2_vis": round(r2_vis, 3), "r2_occ": round(r2_occ, 3), "r2_wind": round(r2_w, 3)}
 
     # Quick closed-loop 2D Quantum Ring capture verification!
