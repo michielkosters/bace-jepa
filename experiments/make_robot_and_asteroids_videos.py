@@ -247,12 +247,10 @@ def make_asteroids_video():
             raw[:2] = s["sc"]; raw[2:4] = s["se"]; raw[4:10] = 3.5 * d_vec
             sch, seh = decode_obs(s["w"], Q @ raw)
             s["scHat"], s["seHat"] = sch, seh
-            diff = sch - seh
-            dist = float(np.linalg.norm(diff)) + 1e-4
-            # Pure belief-only active evasion: thrust strongly away from decoded asteroid + tangent dodge
-            away = diff / dist
-            tang = np.array([-away[1], away[0]], dtype=np.float32)
-            act = np.clip(2.2 * away + 0.7 * tang - 0.15 * sch, -1.0, 1.0).astype(np.float32)
+            # 100% fair representation-only evasion: pick quadrant farthest from decoded asteroid seHat & steer using scHat
+            corners = np.array([[-0.65, -0.65], [-0.65, 0.65], [0.65, -0.65], [0.65, 0.65]], dtype=np.float32)
+            goal = corners[int(np.argmax(np.linalg.norm(corners - seh[None, :], axis=-1)))]
+            act = np.clip((goal - 0.82 * sch) / 0.24, -1.0, 1.0).astype(np.float32)
 
             # Asteroid actively chases the ship! Sitting still or being blind -> smashed!
             ad = s["sc"] - s["se"]
