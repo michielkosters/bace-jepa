@@ -1,0 +1,45 @@
+% Clean NeurIPS-compatible style layout (5.5in x 9.0in text block, 10pt, ruled title)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preprint}[2026/12/30 Clean preprint layout]
+
+\RequirePackage[letterpaper, textwidth=5.5in, textheight=9.0in, top=1.0in, centering]{geometry}
+\RequirePackage{times}
+\renewcommand{\ttdefault}{cmtt}
+
+\pagestyle{plain}
+
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-10pt \@plus -2pt \@minus -2pt}%
+  {4pt \@plus 1pt}%
+  {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-8pt \@plus -2pt \@minus -2pt}%
+  {3pt \@plus 1pt}%
+  {\normalfont\normalsize\bfseries}}
+
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand\thefootnote{\@fnsymbol\c@footnote}%
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \begin{center}
+      \rule{\linewidth}{3pt}\\[0.8em]
+      {\LARGE\bfseries \@title \par}
+      \vspace{0.6em}
+      \rule{\linewidth}{1pt}\\[0.8em]
+      {\normalsize\bfseries \@author \par}
+      \vspace{0.3em}
+      {\small \@date \par}
+    \end{center}
+    \vspace{0.6em}
+  \endgroup
+}
+
+\renewenvironment{abstract}{%
+  \begin{center}{\large\bfseries Abstract}\end{center}
+  \vspace{-0.4em}
+  \begin{quote}\small
+}{%
+  \end{quote}
+  \vspace{0.3em}
+}

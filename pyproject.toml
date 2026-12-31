@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bace-jepa"
+version = "0.1.0"
+description = "BACE-JEPA: Resolving the History-Leakage Dilemma in Partially Observable World Models via Asymmetric Belief-Observation Counterfactual Energy"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Michiel Kosters"}]
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "numpy>=1.24",
+]
+experiments = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "gymnasium>=0.29",
+    "mujoco>=3.0",
+    "datasets>=2.18",
+]
+
+[tool.setuptools.packages.find]
+include = ["bace_jepa*"]
